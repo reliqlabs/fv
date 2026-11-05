@@ -2,7 +2,7 @@
   "omp_native": {
     "project_root": ".",
     "target_spec": ".fv/intent.md",
-    "profile": "canonical-4@sha256:86f6ed8ab45476ee",
+    "profile": "canonical-4@sha256:2e5d80152db09b9e",
     "agent": "fv-spec-adversary",
     "thinking_policy": "one-below-max",
     "calibration": "pending",
@@ -35,15 +35,15 @@
         "route_grade": "not-run"
       },
       {
-        "id": "kimi-k3",
-        "model": "synthetic/hf:moonshotai/Kimi-K3",
+        "id": "kimi-k3.1-pro",
+        "model": "synthetic/hf:moonshotai/Kimi-K3.1-Pro",
         "family": "Moonshot",
         "thinking_level": "high",
-        "dispatch_selector": "synthetic/hf:moonshotai/Kimi-K3:high",
-        "calibration": "Seeded-defect recall 6/7 on the held-out leasedb corpus over the OMP-NATIVE transport at synthetic/hf:moonshotai/Kimi-K3:high, blinded single pass under the deny-first fv-spec-adversary profile (calibration/2026-07-28-r3; D1 excluded for all voices as mis-specified). Cleared the pre-registered floor. The ONLY voice in that run whose served route was positively attested: its sole configured fallback target (fireworks/kimi-k3) had no usage-ledger counter, so a degrade would have created a visible entry and none appeared. Missed D8, anchoring the waiter leak at register_waiter rather than at the release site a fix would change. Transcript audited clean. Scope: one voice, one pass, one corpus, this rung only.",
-        "route_grade": "attested"
+        "dispatch_selector": "synthetic/hf:moonshotai/Kimi-K3.1-Pro:high",
+        "calibration": "pending",
+        "route_grade": "not-run"
       }
     ],
-    "route_hash": "sha256:a5a53c34cab9538f"
+    "route_hash": "sha256:f44de744221dfc33"
   }
 }

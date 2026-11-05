@@ -28,7 +28,7 @@ The user selects explicit voice IDs. Calibration applies only to the exact OMP s
 - `anthropic/claude-fable-5-1:xhigh` - Anthropic; route grade `not-run`.
 - `openai-codex/gpt-6-astra:xhigh` - OpenAI; route grade `not-run`.
 - `fireworks/glm-5.3:high` - Zhipu; route grade `not-run`.
-- `synthetic/hf:moonshotai/Kimi-K3:high` - Moonshot; route grade `attested`.
+- `synthetic/hf:moonshotai/Kimi-K3.1-Pro:high` - Moonshot; route grade `not-run`.
 <!-- END GENERATED: voice-roster -->
 
 **Forbidden shortcut.** Do not use OMP `completion()`, `frontier-fanout`,
@@ -49,7 +49,7 @@ Ask the user for, or determine from context:
   1. `claude-agent`
   2. `gpt-6-astra`
   3. `glm-5.3`
-  4. `kimi-k3`
+  4. `kimi-k3.1-pro`
 
   The profile records a transport-specific route for each voice. In OMP, resolve
   IDs only through `.fv/dispatch.json`'s `omp_native.voices`. Never infer
@@ -176,7 +176,7 @@ omp_fanout_ns = {}
 exec(read("skill://fv-adversarial/omp_fanout.py"), omp_fanout_ns)
 omp_route = omp_fanout_ns["load_omp_native_config"](
     ".fv/dispatch.json",
-    selected_ids=["claude-agent", "gpt-6-astra", "glm-5.3", "kimi-k3"],
+    selected_ids=["claude-agent", "gpt-6-astra", "glm-5.3", "kimi-k3.1-pro"],
 )
 omp_suppression = omp_fanout_ns["load_fallback_suppression"](
     omp_route["voices"],
@@ -491,7 +491,7 @@ phase.
 
 After persisting, report:
 
-- One-line per-voice verdict summary using explicit registry IDs: `claude-agent: BREAKS (3 critical, 5 serious) | gpt-6-astra: BREAKS (2 critical) | kimi-k3: SURVIVES | glm-5.3: BREAKS (1 critical)`
+- One-line per-voice verdict summary using explicit registry IDs: `claude-agent: BREAKS (3 critical, 5 serious) | gpt-6-astra: BREAKS (2 critical) | kimi-k3.1-pro: SURVIVES | glm-5.3: BREAKS (1 critical)`
 - **Shared-finding count** — bugs surfaced by ≥2 models (high signal)
 - **Unique-finding count** per model — blind-spot escapes
 - The absolute path to the saved report directory (or single file)

@@ -244,6 +244,31 @@
       "notes": "Historical exact GLM 5.2 route retained so calibration citations remain attributable. No active OMP route."
     },
     {
+      "id": "kimi-k3.1-pro",
+      "model": "synthetic/hf:moonshotai/Kimi-K3.1-Pro",
+      "omp_model": "synthetic/hf:moonshotai/Kimi-K3.1-Pro",
+      "omp_calibration": "pending",
+      "omp_route_grade": "not-run",
+      "omp_thinking_level": "high",
+      "family": "Moonshot",
+      "harness": "omp",
+      "provider": "synthetic",
+      "default_variant": "high",
+      "status": "canonical-panel",
+      "calibration": "Historical Moonshot-seat fitness evidence: Kimi K3 scored seeded-defect recall 7/8 on the held-out ledger corpus (calibration/2026-07-26-r2) and 6/7 on its attested OMP-native route (calibration/2026-07-28-r3). Kimi K3.1 Pro is the operator-selected successor; exact-model fitness remains uncalibrated.",
+      "requires_env": [],
+      "endpoint": null,
+      "added": "2026-11-05",
+      "retired": null,
+      "notes": "OMP synthetic route for Kimi K3.1 Pro with Fireworks as the panel fallback. Historical Kimi K3 evidence is lineage context only; this exact route is not yet calibrated or attested.",
+      "omp_thinking_ladder": [
+        "low",
+        "high",
+        "max"
+      ],
+      "omp_calibration_note": "Kimi K3.1 Pro synthetic route selected by operator on 2026-11-05. No route-specific OMP calibration or attestation has run yet."
+    },
+    {
       "id": "kimi-k3",
       "model": "synthetic/hf:moonshotai/Kimi-K3",
       "omp_model": "synthetic/hf:moonshotai/Kimi-K3",
@@ -254,13 +279,13 @@
       "harness": "omp",
       "provider": "synthetic",
       "default_variant": "high",
-      "status": "canonical-panel",
+      "status": "candidate",
       "calibration": "Seeded-defect recall 7/8 on the held-out ledger corpus, blinded single-pass code review under the deny-first spec-adversary profile (calibration/2026-07-26-r2). Cleared the pre-registered entry floor (>= 5/8) and the relative bar against the incumbent kimi-k2.6, re-baselined at 6/8 on the same corpus; the decision rule was fixed in that run's PRE-REGISTRATION.md before any output was read. The margin is one defect on a category call, so the supported claim is parity-or-better with kimi-k2.6, NOT measurable superiority. Missed D2 (found the exact line, wrong category).",
       "requires_env": [],
       "endpoint": null,
       "added": "2026-07-26",
       "retired": null,
-      "notes": "OMP synthetic route for Kimi K3. The OMP-native calibration at the recorded high rung is transport-attested and separate from earlier historical calibration. Same Moonshot family as Kimi K2.6.",
+      "notes": "OMP synthetic route for Kimi K3. The OMP-native calibration at the recorded high rung is transport-attested and separate from earlier historical calibration. Superseded in canonical-4 by Kimi K3.1 Pro on 2026-11-05; retained as a candidate because the route remains usable and its attested calibration stays attributable.",
       "omp_thinking_ladder": [
         "low",
         "high",
@@ -316,7 +341,7 @@
   "profiles": [
     {
       "name": "canonical-4",
-      "description": "The default milestone panel. Operator-selected roster as of 2026-09-15: Claude Fable 5.1, GPT-6 Astra, GLM 5.3, and Kimi K3. The Kimi K3 OMP route retains its attested calibration; the three successor routes are pending exact-route calibration and must not inherit predecessor attestation.",
+      "description": "The default milestone panel. Operator-selected roster as of 2026-11-05: Claude Fable 5.1, GPT-6 Astra, GLM 5.3, and Kimi K3.1 Pro. All four exact routes are pending OMP calibration; successor routes must not inherit predecessor attestation, including Kimi K3's.",
       "voices": [
         {
           "id": "claude-agent",
@@ -331,11 +356,11 @@
           "variant": "high"
         },
         {
-          "id": "kimi-k3",
+          "id": "kimi-k3.1-pro",
           "variant": "high"
         }
       ],
-      "content_hash": "sha256:86f6ed8ab45476ee"
+      "content_hash": "sha256:2e5d80152db09b9e"
     }
   ]
 }

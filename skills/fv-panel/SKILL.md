@@ -78,29 +78,29 @@ not a validated oracle.
   to organize evidence-based scrutiny; do not treat a `PASS` as a certified gate
   until it is calibrated against a real evidence pipeline.
 
-Current roster (2026-09-15, operator-set): four families at
+Current roster (2026-11-05, operator-set): four families at
 `min_families=4` — `openai-codex/gpt-6-astra` (OpenAI),
-`anthropic/claude-fable-5-1` (Anthropic), GLM-5.3 (Zhipu), and Kimi-K3
+`anthropic/claude-fable-5-1` (Anthropic), GLM-5.3 (Zhipu), and Kimi-K3.1-Pro
 (Moonshot).
 
-The Kimi-K3 OMP route remains transport-attested. GPT-6 Astra, Fable 5.1, and
-GLM-5.3 are newly selected exact routes with `omp_calibration: pending` and
-`omp_route_grade: not-run`; predecessor fitness evidence is lineage context,
-not calibration or attestation for these routes.
+All four are exact routes with `omp_calibration: pending` and
+`omp_route_grade: not-run`. The attested Kimi-K3 route stays registered as a
+candidate; predecessor fitness evidence is lineage context, not calibration or
+attestation for these routes.
 
 Effort rule: **step down one rung from `max`, or take the TOP rung when the
 ladder has no `max` to step down from.** That gives `xhigh` for Fable 5.1 and
-GPT-6 Astra, and `high` for Kimi-K3 and GLM-5.3.
+GPT-6 Astra, and `high` for Kimi-K3.1-Pro and GLM-5.3.
 
 GLM ranks `fireworks/glm-5.3` first and `ollama-cloud/glm-5.3` second. Kimi
-ranks `synthetic/hf:moonshotai/Kimi-K3` first and `fireworks/kimi-k3` second.
-These candidate arrays are resolved once at roster freeze and express provider
-preference/availability. They do not prove which provider served a request;
-the persisted route and served-model evidence remain authoritative.
+ranks `synthetic/hf:moonshotai/Kimi-K3.1-Pro` first and `fireworks/kimi-k3.1-pro`
+second. These candidate arrays are resolved once at roster freeze and express
+provider preference/availability. They do not prove which provider served a
+request; the persisted route and served-model evidence remain authoritative.
 
 All four requested lineages resolve to distinct OMP families, so the
-`min_families=4` floor remains satisfiable. Kimi-K2.6 is the same `kimi`
-lineage as Kimi-K3 and cannot hold a separate seat.
+`min_families=4` floor remains satisfiable. Kimi-K3 and Kimi-K2.6 are the same
+`kimi` lineage as Kimi-K3.1-Pro and cannot hold a separate seat.
 
 ## The brief and criterion source
 

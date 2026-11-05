@@ -75,7 +75,7 @@ def main() -> int:
     route = mod.load_omp_native_config(CONFIG)
     check("canonical OMP route resolves all four voices",
           [voice["id"] for voice in route["voices"]]
-          == ["claude-agent", "gpt-6-astra", "glm-5.3", "kimi-k3"])
+          == ["claude-agent", "gpt-6-astra", "glm-5.3", "kimi-k3.1-pro"])
     check("canonical OMP route is explicitly uncalibrated",
           route["calibration"] == "pending")
 

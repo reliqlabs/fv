@@ -21,8 +21,8 @@
         },
         {
           "model": [
-            "synthetic/hf:moonshotai/Kimi-K3",
-            "fireworks/kimi-k3"
+            "synthetic/hf:moonshotai/Kimi-K3.1-Pro",
+            "fireworks/kimi-k3.1-pro"
           ],
           "thinking": "high"
         }

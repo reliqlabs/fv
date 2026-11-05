@@ -31,16 +31,17 @@ extension custom tools; retired subprocess-runner behavior remains only in
 historical calibration artifacts.
 
 The default adversarial panel is
-`canonical-4@sha256:86f6ed8ab45476ee`: `claude-agent` (Fable 5.1),
-`gpt-6-astra`, `glm-5.3`, and `kimi-k3`. `registry/voices.json` is the source
+`canonical-4@sha256:2e5d80152db09b9e`: `claude-agent` (Fable 5.1),
+`gpt-6-astra`, `glm-5.3`, and `kimi-k3.1-pro`. `registry/voices.json` is the source
 of truth; roster docs are generated from it by `scripts/gen_roster_docs.py`.
 
 
-The exact-route calibration status is machine-readable: `kimi-k3` remains
-`attested`; Fable 5.1, GPT-6 Astra, and GLM-5.3 are `not-run` with
-`omp_calibration: "pending"`. Historical predecessor evidence is recorded as
+The exact-route calibration status is machine-readable: Fable 5.1, GPT-6 Astra,
+GLM-5.3, and Kimi K3.1 Pro are `not-run` with `omp_calibration: "pending"`.
+The attested `kimi-k3` route remains registered as a candidate so its
+calibration stays attributable. Historical predecessor evidence is recorded as
 lineage context only and never inherits attestation. The generated profile
-therefore remains calibration-pending until the three new routes are measured.
+therefore remains calibration-pending until the four routes are measured.
 
 Future calibration runs must use `scripts/omp_calibration_session.py`. It
 appends a process-local `retry.fallbackChains` suppression overlay to any caller
