@@ -85,6 +85,22 @@ Ask the user for, or determine from context:
 - **Layers to skip** — by default, all layers run. The user may exclude layers (e.g., "skip fuzz", "skip aeneas") if those tools aren't yet wired up for this project.
 - **Lean extraction output directory** — for the Aeneas layer. Defaults to `<crate_path>/extracted-lean/`.
 
+## Tool availability and on-demand MCP
+
+Check tools only when you reach a non-excluded layer. CLI commands and the headless runner need no MCP mounts.
+
+- Layers 1 through 4: `cargo`.
+- Layer 5: `kani` → `check_kani_health()`.
+- Layer 6: `verus` → `check_verus_health()`.
+- Layer 7: `aeneas` → `check_aeneas_health()`.
+- Layer 8: `lean` and `lake` for the axiom gate. Reserve `goedel` for tactic proposals.
+
+Before the first MCP call, run `o2ctl mcp list` in OMP's `bash` tool. Reuse connected servers. If the required server is absent, run `o2ctl mcp mount <name>` (for example, `o2ctl mcp mount kani`). Require `ok: true` from its health check before use.
+
+After the last call, including on failure or early exit, run `o2ctl mcp unmount <name>` only for servers you mounted. NEVER unmount a pre-existing server or change persistent settings.
+
+If a tool is unavailable, mark the layer `skipped`, record the reason and continue. Report the coverage gap under G2. A failed verification remains `failed`.
+
 ## The pyramid layers, in order
 
 For each layer, you execute the tool, capture its result, and decide whether to advance or halt. Layer-level outcomes: `passed`, `failed`, `skipped`, `not_applicable`.
@@ -127,7 +143,7 @@ Lean's build is proof-insensitive: a `sorry`-admitted theorem elaborates with ex
 
 There is no text-scan fallback. Grepping source for `sorry` proves nothing (macros can hide admits, and absence of the string is not completeness); if there is no Lake project to build and audit, the layer is `failed` with reason `not-auditable`, not `passed`.
 
-For each unproven theorem, the orchestrating agent — not this skill — is responsible for tactic-proposal loops with goedel-mcp. This skill's role is reporting the per-theorem audit table (the gate's JSON record goes in `structured_summary`) and surfacing what remains.
+Report the per-theorem audit table and put the gate's JSON record in `structured_summary`. Only the orchestrating agent runs tactic loops for unproven theorems. For those loops, apply the mount rules above to `goedel`, check `check_goedel_health()`, then call `propose_lean_tactic`. An unavailable proposer NEVER changes the audit verdict.
 
 ## Per-layer result schema
 
@@ -221,18 +237,6 @@ After persisting, report:
 - You do not skip the classifier even when the failure seems "obviously" a particular category. The whole point of the classifier is consistent, evidence-grounded routing.
 - You do not modify the crate's source code. This skill is read-and-verify only.
 - You do not advance past a failing layer when halt-on-failure is true, even if the failure seems unrelated to subsequent layers.
-
-## Tool availability handling
-
-Before running the pyramid, check that the tools each layer needs are available:
-
-- Layer 1, 2, 3, 4: `cargo` (assume present in any Rust project context)
-- Layer 5: kani-mcp's `check_kani_health()` → `ok: true`
-- Layer 6: verus-mcp's `check_verus_health()` → `ok: true`
-- Layer 7: aeneas-mcp's `check_aeneas_health()` → `ok: true`
-- Layer 8: `lean` and `lake` on PATH (the axiom gate shells out to them); `lean-lsp-mcp` registered for interactive proof work
-
-If a tool needed by a non-excluded layer is unavailable, mark the layer `skipped` with reason "tool unavailable" and proceed. Surface this in the summary as a coverage gap.
 
 ## Spirit
 

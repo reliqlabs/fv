@@ -130,6 +130,8 @@ The list does not need to be exhaustive across all spec invariants; focus on the
 
 Two tools with two evidence classes (G3). `quint run` samples random traces: a violation it finds is a real counterexample, but finding nothing means only that the sampled traces held. `quint verify` model-checks exhaustively up to `--max-steps`: no violation there means the invariant holds for ALL behaviors within that depth. Never label a clean `quint run` as a bounded check.
 
+CLI checks need no MCP server. For structured traces via `run_quint` or `verify_quint`, first check `o2ctl mcp list` in OMP's `bash` tool. If `quint` is absent, run `o2ctl mcp mount quint`. Only if you mounted it, run `o2ctl mcp unmount quint` after the last call, including on failure. Keep the same bounds and evidence rules below.
+
 For each target invariant, search for a counterexample first (fast):
 
 ```bash

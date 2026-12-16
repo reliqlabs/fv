@@ -327,6 +327,11 @@ OMP session:
 agents, and MCP snapshot. `/mcp reload` alone does not rediscover extension
 roots. New sessions discover the configured root at startup.
 
+To load proof servers on demand, append `kani`, `verus`, `aeneas`, `goedel`
+and `quint` to `disabledServers` in `~/.omp/agent/mcp.json`. FV skills use
+`o2ctl mcp mount <name>` in OMP's shell before the first MCP call. They
+unmount only servers they started. CLI checks need no MCP server.
+
 Invoke skills only with the skill namespace:
 
 ```text

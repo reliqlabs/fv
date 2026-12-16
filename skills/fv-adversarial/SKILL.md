@@ -258,6 +258,8 @@ That is a separate step. It uses the Quint spec as an executable artifact, not a
 
 Two tools with two evidence classes (G3): `quint run` samples random traces — a violation is a real counterexample, but a clean run means only that the sampled traces held. `quint verify` model-checks exhaustively up to `--max-steps` via Apalache — a clean verify means the invariant holds for ALL behaviors within that depth. A clean `quint run` is never recorded as a bounded check.
 
+CLI checks need no MCP server. For structured traces via `run_quint` or `verify_quint`, first check `o2ctl mcp list` in OMP's `bash` tool. If `quint` is absent, run `o2ctl mcp mount quint`. Only if you mounted it, run `o2ctl mcp unmount quint` after the last call, including on failure. Keep the same bounds and evidence rules below.
+
 For each Quint invariant named in the spec or in intent §3.2:
 
 1. Search: `quint run --invariant <inv_name> --max-steps <N> --max-samples <M> --seed <S> specs/<file>.qnt` (default `N=10`, escalate to 20 or 30 for invariants whose suspected violation requires longer interleavings; record samples and seed).
