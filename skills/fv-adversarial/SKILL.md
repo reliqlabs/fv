@@ -291,7 +291,7 @@ Write to `<project>/.fv/attacks/quint-adversarial-<ISO-date>.md`:
 | Invariant | Bound | Result | Trace summary | Code enforcement | Verdict |
 |---|---|---|---|---|---|
 | `inv_b1_tally_write_once` | 10 | counterexample (run) | `[CreateElection, SubmitBallot, CreateElection]` violates at step 3 | `CreateElection` handler at `crates/contract/src/handle.rs:118` does NOT check current phase | bug |
-| `inv_s4_voter_partition` | 10 | bounded-checked (verify, depth=10, apalache, quint 0.32.0) | — | n/a | held to depth 10 |
+| `inv_s4_voter_partition` | 10 | bounded-checked (verify, depth=10, apalache, quint 0.35.0) | — | n/a | held to depth 10 |
 
 ## Findings
 

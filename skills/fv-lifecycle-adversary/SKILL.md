@@ -158,7 +158,7 @@ Produce a trace table:
 | Target invariant | Counterexample found? | Trace length | Violation point | Trace summary / evidence class |
 |---|---|---|---|---|
 | `inv_active_election_params_stable` | yes | 4 | step 4 (`FinalizeRegistryUpdate`) | `[CreateElection, ProposeRegistryUpdate, AdvanceTime, FinalizeRegistryUpdate]` rotates pubkey while election is `ACTIVE` |
-| `inv_pending_registry_admin_gated` | no | — | — | bounded-checked (verify, depth=10, apalache, quint 0.32.0) |
+| `inv_pending_registry_admin_gated` | no | — | — | bounded-checked (verify, depth=10, apalache, quint 0.35.0) |
 
 ## Step 6: Cross-reference traces to code enforcement
 

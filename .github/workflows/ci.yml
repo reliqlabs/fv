@@ -11,7 +11,7 @@ name: fv-ci
 #   regression - full suite. Exit 3 is tolerated only after the required core
 #                runtime suites have passed separately.
 #
-# uv and Python are pinned per bom.json (uv 0.11.6, python >=3.11).
+# uv and Python are pinned per bom.json (uv 0.13.17, python >=3.11).
 
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
       - name: Install uv (pinned)
         uses: astral-sh/setup-uv@v5
         with:
-          version: "0.11.6"
+          version: "0.13.17"
       - name: Set up Python
         run: uv python install 3.12
       - name: Frontmatter / roster / links / dispatch / fixtures
@@ -58,7 +58,7 @@ jobs:
       - name: Install uv (pinned)
         uses: astral-sh/setup-uv@v5
         with:
-          version: "0.11.6"
+          version: "0.13.17"
       - name: Set up Python
         run: uv python install 3.12
       - name: Run full regression suite (INCOMPLETE tolerated)

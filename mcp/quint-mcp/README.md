@@ -46,7 +46,7 @@ Returns raw stdout/stderr plus a parsed `summary` (verdict, sample count, violat
 
 ### `verify_quint(spec_path, invariant?, invariants?, inductive_invariant?, main?, max_steps?, extra_args?, timeout_s?)`
 
-Run `quint verify` (Apalache). Symbolic exhaustive checking. Apalache requires JVM 17+ — quint auto-downloads it to `~/.quint/apalache` on first call.
+Run `quint verify` (Apalache). Symbolic exhaustive checking. Apalache 0.62.4 requires Java 21+ as the first `java` on `PATH`. Quint downloads it to `~/.quint/apalache-dist-<version>/` on first call.
 
 | Param | Type | Default | Notes |
 |-------|------|---------|-------|
@@ -69,13 +69,13 @@ npm install -g @informalsystems/quint
 quint --version
 ```
 
-Verified working with **quint 0.32.0** on this machine.
+Verified working with **quint 0.35.0** on this machine.
 
 ### 2. Apalache (auto-downloaded)
 
-`quint verify` downloads Apalache automatically to `~/.quint/apalache` on first run. Requires:
+`quint verify` downloads Apalache automatically to `~/.quint/apalache-dist-<version>/` on first run. Requires:
 
-- JVM 17+ on PATH (`java -version`)
+- Java 21+ as the first `java` on PATH (`java -version`); Java 19 fails with class file version 65
 - ~250 MB of disk
 - Internet for the first download
 

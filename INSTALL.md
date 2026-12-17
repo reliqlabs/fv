@@ -11,7 +11,7 @@ FV is an OMP extension package. The checkout is the installation root; projects 
 
 Verification tools are incremental. Install only the layers required by the target:
 
-- Quint, its Apalache model-checking backend, and a Java runtime reachable as `java` for protocol properties
+- Quint, its Apalache model-checking backend, and Java 21 or later as the first `java` on `PATH` for protocol properties
 - Kani for bounded Rust checks
 - Verus for deductive Rust verification
 - Charon and Aeneas for Rust-to-Lean extraction
@@ -143,7 +143,7 @@ its collection is running. Updating the runtime and reloading OMP are separate
 from refreshing project validators. Only `tools/evidence-run.ts` and
 `tools/panel-resolver.ts` are tool entry points; `tools/evidence-v4/` contains private helpers.
 
-### Large Quint IR with Apalache 0.62.1
+### Large Quint IR with Apalache 0.62.4
 
 The reviewed `ApalacheJsonLimits` bootstrap raises only Jackson's input-string limit
 to 67,108,864 characters. It preserves all solver classes and proof bounds. The
@@ -153,7 +153,7 @@ and `--release 21`; the adapter checks the exact compiled bootstrap class bytes.
 With `JAVA_HOME` selecting that JDK, stage a separate JAR from the default Quint cache:
 
 ```bash
-base_jar="$HOME/.quint/apalache-dist-0.62.1/apalache/lib/apalache.jar"
+base_jar="$HOME/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar"
 stage="$(mktemp -d)"
 "$JAVA_HOME/bin/javac" --release 21 -classpath "$base_jar" -d "$stage/classes" "$FV_ROOT/tools/evidence-v4/ApalacheJsonLimits.java"
 cp "$base_jar" "$stage/apalache-json-limit.jar"

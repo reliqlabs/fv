@@ -1,12 +1,12 @@
 {
   "_comment": "Locked proof-tool compatibility BOM (E6). Proof tools remain exactly pinned because accepted syntax, generated artifacts, and solver behavior may vary by release. OMP is the evolving host: fv_doctor records its live version as provenance and gates compatibility on omp_contract instead of semver equality.",
   "tools": {
-    "quint": "0.32.0",
-    "apalache": "0.56.1",
-    "lean": "4.29.0",
-    "cargo-kani": "0.67.0",
+    "quint": "0.35.0",
+    "apalache": "0.62.4",
+    "lean": "4.37.0",
+    "cargo-kani": "0.68.0",
     "verus": null,
-    "uv": "0.11.6"
+    "uv": "0.13.17"
   },
   "omp_contract": {
     "version": 1,
